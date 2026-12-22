@@ -76,6 +76,8 @@ hurt, and keep an eye on it.
 
 ## Known limits
 
+- **Early release.** Its Chrome tests use a scripted model. It finds and lists real Ollama and LM Studio
+  models, but no real model has completed a task in a recorded test yet. `npm run try-model` runs one.
 - Tested in Chrome only. [Edge and Brave](https://github.com/Relatora/hermes-browser-control/issues/9) are next.
 - It cannot see into [frames from other sites](https://github.com/Relatora/hermes-browser-control/issues/10), such as embedded payment forms.
 - It does not upload or download files.
