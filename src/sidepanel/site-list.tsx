@@ -9,7 +9,7 @@ import {
   saveRule,
   sessionSites,
 } from '../shared/permissions.ts';
-import { Toggle } from './settings-view.tsx';
+import { Toggle } from './toggle.tsx';
 
 const LABELS: Record<AutomatableRisk, string> = {
   submit: 'Submit forms and save without asking',

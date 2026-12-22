@@ -1,3 +1,4 @@
+import type { BridgeStatus } from '../shared/bridge-settings.ts';
 import type { ToolCall } from '../shared/chat.ts';
 import { type FromUi, type ToUi, UI_PORT } from '../shared/messages.ts';
 import type { Answer, Question } from '../shared/permissions.ts';
@@ -10,6 +11,7 @@ const PING_MS = 20_000;
 export class Connection {
   onQuestions?: (questions: Question[]) => void;
   onCancelled?: () => void;
+  onBridge?: (status: BridgeStatus) => void;
   private port?: chrome.runtime.Port;
   private readonly waiting = new Map<string, (result: ToolResult) => void>();
 
@@ -52,6 +54,14 @@ export class Connection {
     this.send({ type: 'answer', questionId, answer });
   }
 
+  pauseHermes(): void {
+    this.send({ type: 'pause-hermes' });
+  }
+
+  resumeHermes(): void {
+    this.send({ type: 'resume-hermes' });
+  }
+
   finish(): void {
     this.send({ type: 'finish' });
   }
@@ -68,6 +78,9 @@ export class Connection {
         break;
       case 'questions':
         this.onQuestions?.(message.questions);
+        break;
+      case 'bridge':
+        this.onBridge?.(message.status);
         break;
       case 'cancelled':
         if (message.client === 'panel') this.onCancelled?.();

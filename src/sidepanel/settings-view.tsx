@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { createProvider, type ModelInfo, ProviderError } from '../providers/index.ts';
 import { allowModelServer } from '../providers/origin-rule.ts';
+import type { BridgeStatus } from '../shared/bridge-settings.ts';
 import {
   PRESET_IDS,
   PRESETS,
@@ -9,9 +10,11 @@ import {
   providerConfig,
   type Settings,
 } from '../shared/settings.ts';
+import { HermesSection } from './hermes-section.tsx';
 import { BackIcon } from './icons.tsx';
 import { withModel, withProvider } from './model-choice.ts';
 import { SiteList } from './site-list.tsx';
+import { Toggle } from './toggle.tsx';
 
 type Check =
   | { state: 'idle' | 'checking' }
@@ -20,10 +23,12 @@ type Check =
 
 export function SettingsView({
   settings,
+  bridge,
   onChange,
   onClose,
 }: {
   settings: Settings;
+  bridge?: BridgeStatus;
   onChange: (settings: Settings) => void;
   onClose: () => void;
 }) {
@@ -221,34 +226,9 @@ export function SettingsView({
           </label>
         </section>
 
+        <HermesSection status={bridge} />
         <SiteList />
       </main>
     </div>
-  );
-}
-
-export function Toggle({
-  label,
-  help,
-  checked,
-  onChange,
-}: {
-  label: string;
-  help?: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <label class="toggle">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={({ currentTarget }) => onChange(currentTarget.checked)}
-      />
-      <span>
-        {label}
-        {help && <small>{help}</small>}
-      </span>
-    </label>
   );
 }
