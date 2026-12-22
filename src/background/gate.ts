@@ -25,4 +25,12 @@ export interface Gate {
   allowAction(request: ActionRequest): Promise<void>;
 }
 
-export class DeniedError extends Error {}
+/** The user said no. `message` tells the model how to carry on, `summary` is for the user. */
+export class DeniedError extends Error {
+  readonly summary: string;
+
+  constructor(message: string, summary: string) {
+    super(message);
+    this.summary = summary;
+  }
+}

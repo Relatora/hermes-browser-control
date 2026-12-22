@@ -22,6 +22,7 @@ const bundles = [
     entryPoints: {
       background: 'src/background/index.ts',
       sidepanel: 'src/sidepanel/index.tsx',
+      approval: 'src/sidepanel/approval.tsx',
     },
   },
   {
