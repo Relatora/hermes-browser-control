@@ -24,6 +24,13 @@ const bundles = [
       sidepanel: 'src/sidepanel/index.tsx',
     },
   },
+  {
+    // Injected into pages, where scripts cannot be modules.
+    ...shared,
+    format: 'iife',
+    outdir: OUT,
+    entryPoints: { 'page-agent': 'src/page/index.ts' },
+  },
 ];
 
 await rm(OUT, { recursive: true, force: true });
