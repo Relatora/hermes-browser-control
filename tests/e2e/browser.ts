@@ -23,7 +23,7 @@ export class ChromeWithExtension {
       pipe: true,
       enableExtensions: true,
     });
-    await browser.installExtension(resolve('dist/extension'));
+    await browser.installExtension(resolve(process.env.EXTENSION_PATH ?? 'dist/extension'));
     const target = await browser.waitForTarget(
       (candidate) =>
         candidate.type() === 'service_worker' && candidate.url().includes(EXTENSION_ID),
