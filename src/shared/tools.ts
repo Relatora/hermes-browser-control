@@ -108,6 +108,8 @@ export interface ToolResult {
   text: string;
   image?: ChatImage;
   isError?: boolean;
+  /** What to show the user, where the text is worded for the model. */
+  summary?: string;
 }
 
 /** Tools for a model, leaving out screenshots when it cannot see. */

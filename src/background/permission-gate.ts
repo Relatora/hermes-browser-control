@@ -26,6 +26,7 @@ export class PermissionGate implements Gate {
     if (answer === 'deny') {
       throw new DeniedError(
         `The user did not allow access to ${origin}. Do not try this site again. Continue without it or explain what you need.`,
+        `You did not allow ${origin}.`,
       );
     }
     if (answer === 'always') {
@@ -51,6 +52,7 @@ export class PermissionGate implements Gate {
     if (answer === 'deny') {
       throw new DeniedError(
         `The user declined: ${summarize(request)}. Do not try it another way. Ask what they want instead.`,
+        `You declined: ${summarize(request)}.`,
       );
     }
     // The UI offers "always" only where it applies. This is the check that counts.

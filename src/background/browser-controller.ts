@@ -57,7 +57,11 @@ export class BrowserController {
       return await this.dispatch(name, args);
     } catch (error) {
       if (error instanceof ToolError || error instanceof DeniedError) {
-        return { text: [error.message, ...this.notes].join('\n'), isError: true };
+        return {
+          text: [error.message, ...this.notes].join('\n'),
+          isError: true,
+          summary: error instanceof DeniedError ? error.summary : undefined,
+        };
       }
       const reason = error instanceof Error ? error.message : String(error);
       return { text: `The browser reported a problem: ${reason}`, isError: true };
@@ -396,7 +400,11 @@ export class BrowserController {
     } catch (error) {
       if (!said) throw error;
       const reason = error instanceof Error ? error.message : String(error);
-      return { text: `${said}\nThe tab is now at ${tab.origin}. ${reason}`, isError: true };
+      return {
+        text: `${said}\nThe tab is now at ${tab.origin}. ${reason}`,
+        isError: true,
+        summary: error instanceof DeniedError ? error.summary : undefined,
+      };
     }
     const { value: page, documentId } = await callPage(tab.id, 'outline');
     // The approval was for one site, and the tab can move between the question and the read.
