@@ -95,4 +95,25 @@ describe('stopping', () => {
     expect(said).not.toContain('Too late.');
     expect(await at.panel.hasQuestion()).toBe(false);
   });
+
+  it('stops when the user cancels the debugging bar in Chrome', async () => {
+    await at.open('bar', '/shop');
+    // The first click attaches the debugger, which is when the bar appears.
+    at.model.play(use('read_page'), on('Gift wrap'), on('Buy now'), say('Too late.'));
+    await at.panel.ask('Buy it');
+    await at.panel.answer('Allow for now');
+    expect(await at.panel.question()).toContain('Buy now');
+    // The bar is part of Chrome's own window, out of reach for tests. This is the event it causes.
+    await at.app.worker.evaluate(async (address) => {
+      const tab = (await chrome.tabs.query({})).find(({ url }) => url === address);
+      const event = chrome.debugger.onDetach as unknown as {
+        dispatch(source: { tabId?: number }, reason: string): void;
+      };
+      event.dispatch({ tabId: tab?.id }, 'canceled_by_user');
+    }, at.page.url());
+    const said = await at.panel.finished();
+    expect(said).not.toContain('Too late.');
+    expect(await at.panel.hasQuestion()).toBe(false);
+    expect(await at.text('#log')).toBe('');
+  });
 });

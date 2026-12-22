@@ -7,6 +7,8 @@ terminal or app.
 
 ![A shop page with the side panel beside it. The agent has put a fern in the basket and asks before buying it.](docs/images/overview.png)
 
+<sub>Pictures show the real extension on a made-up shop, with a scripted demo model.</sub>
+
 - **Your model, your computer.** With a local model, page content never leaves your machine. There
   is no account, no server of ours, and no tracking.
 - **You decide where it may go.** It asks once for each site. It asks again before it submits,
@@ -46,7 +48,8 @@ tools. Everything else is in **Settings**.
 Small models make mistakes. Give one short tasks, and a context length of at least 16,000 tokens.
 
 Hermes runs its own tools and does not hand them to the panel. To let it act on pages, connect the
-bridge as well.
+bridge as well. Chatting with Hermes in the panel is built from its source code and has not been tried
+against a running Hermes server yet. The bridge has.
 
 ## Let Hermes use your browser
 
