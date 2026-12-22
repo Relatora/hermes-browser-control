@@ -32,15 +32,15 @@ Two ways in, one set of browser tools:
  bridge (Node, MCP over stdio) ◄──── Hermes Agent
 ```
 
-| Unit | Does | Depends on |
-| --- | --- | --- |
-| `shared/` | Tool schemas, message types, settings, site identity | nothing |
-| `providers/` | One streaming `chat()` contract per kind of model server | `fetch` |
-| `agent/` | Turns a goal into model calls and tool calls; bounds and trims history | a provider and an `execute` function |
-| `page/` | Runs in the page: numbered snapshot, element lookup, hit testing | the DOM |
-| `background/` | Tab tracking, trusted input, permission gate, bridge client | Chrome APIs |
-| `sidepanel/` | Chat, approvals, settings | the above |
-| `bridge/` | MCP server for Hermes | Node |
+| Unit          | Does                                                                   | Depends on                           |
+| ------------- | ---------------------------------------------------------------------- | ------------------------------------ |
+| `shared/`     | Tool schemas, message types, settings, site identity                   | nothing                              |
+| `providers/`  | One streaming `chat()` contract per kind of model server               | `fetch`                              |
+| `agent/`      | Turns a goal into model calls and tool calls; bounds and trims history | a provider and an `execute` function |
+| `page/`       | Runs in the page: numbered snapshot, element lookup, hit testing       | the DOM                              |
+| `background/` | Tab tracking, trusted input, permission gate, bridge client            | Chrome APIs                          |
+| `sidepanel/`  | Chat, approvals, settings                                              | the above                            |
+| `bridge/`     | MCP server for Hermes                                                  | Node                                 |
 
 ## Decisions
 
@@ -79,7 +79,7 @@ same gate in the service worker:
 - **Site access.** Approved once per origin, for this session or permanently. An unapproved page
   is not read, including one reached by a redirect.
 - **Consequential actions.** Submitting, sending and deleting ask each time, unless switched to
-  automatic *for that site*. All three switches are off by default.
+  automatic _for that site_. All three switches are off by default.
 - **Always ask.** Purchases, passwords, one-time codes and card fields. These have no switch.
 
 After you approve, the element is checked again. If it changed while the question was open, the

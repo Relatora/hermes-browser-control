@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><title>Hermes Browser Control</title>
+  <rect width="128" height="128" rx="28" fill="#12312b"/>
+  <!-- A pointer with two wing strokes: the messenger, driving the cursor. -->
+  <path d="M52 30 L100 70 L77 73 L66 98 Z" fill="#f4c95d"/>
+  <path d="M42 52 L20 44 M46 70 L28 68" stroke="#7fd1b9" stroke-width="9" stroke-linecap="round" fill="none"/>
+</svg>
