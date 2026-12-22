@@ -518,3 +518,18 @@ small {
     transition: none !important;
   }
 }
+
+/* Hermes at work */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.strip span {
+  flex: 1;
+}
+.strip-active {
+  background: var(--gold-wash);
+}

@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { BridgeStatus } from '../shared/bridge-settings.ts';
 import type { Question } from '../shared/permissions.ts';
 import { PRESETS, readSettings, type Settings, writeSettings } from '../shared/settings.ts';
 import { Composer } from './composer.tsx';
 import { Connection } from './connection.ts';
 import { Conversation, type ConversationState } from './conversation.ts';
+import { HermesStrip } from './hermes-section.tsx';
 import { PlusIcon, SettingsIcon } from './icons.tsx';
 import { QuestionCard } from './question-card.tsx';
 import { SettingsView } from './settings-view.tsx';
@@ -18,6 +20,7 @@ export function App({ fixedTab }: { fixedTab?: number }) {
   );
   const [state, setState] = useState<ConversationState>(conversation.state);
   const [questions, setQuestions] = useState<Question[]>([]);
+  const [bridge, setBridge] = useState<BridgeStatus>();
   const [settings, setSettings] = useState<Settings>();
   const [showSettings, setShowSettings] = useState(false);
   const [suggestion, setSuggestion] = useState('');
@@ -25,6 +28,7 @@ export function App({ fixedTab }: { fixedTab?: number }) {
   useEffect(() => {
     conversation.onChange = setState;
     connection.onQuestions = setQuestions;
+    connection.onBridge = setBridge;
     connection.connect();
     readSettings().then(setSettings);
   }, [connection, conversation]);
@@ -36,7 +40,12 @@ export function App({ fixedTab }: { fixedTab?: number }) {
   };
   if (showSettings) {
     return (
-      <SettingsView settings={settings} onChange={change} onClose={() => setShowSettings(false)} />
+      <SettingsView
+        settings={settings}
+        bridge={bridge}
+        onChange={change}
+        onClose={() => setShowSettings(false)}
+      />
     );
   }
 
@@ -71,6 +80,14 @@ export function App({ fixedTab }: { fixedTab?: number }) {
           <SettingsIcon />
         </button>
       </header>
+
+      {bridge && (
+        <HermesStrip
+          status={bridge}
+          onPause={() => connection.pauseHermes()}
+          onResume={() => connection.resumeHermes()}
+        />
+      )}
 
       <Scroller follow={state}>
         {state.entries.length === 0 ? (
