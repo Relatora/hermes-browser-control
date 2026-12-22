@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Hermes Browser Control",
+  "description": "Let the AI model you choose read and operate web pages: Ollama, LM Studio, any OpenAI-compatible API, or Hermes Agent.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApfN5gHegt70w7LM1+YdebedSJNcwGNJ+ensDnXgtUEYR72Y8+Qo28RrwW4eHlmvsO2Wa8qlbIRFwlAlOR7VkgqoCVdUnygbzumrbSnUiAPSbs55ulxwRMTi80XF4ojEA13HlX6MRNhNBgt1KPQ5h1ZbltXetuiCOiVkqjaHvewLzf+UGtV4q/J4t2SIQO2WyjKQ/x9esD2/ZH8aY4YdZJKDLYt3Dk1fHoutHtSoxn7zb5LmfSZeLMdL1eDHQC7LOoAWNuxx3gOhEY8i6y4+42auczkbS1s54NDc2GyHwHA3+EYpaW6IuGKgzqM+/wpPY1Yw9j1i5EDls0h+a979jwQIDAQAB",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting",
+    "debugger",
+    "alarms",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open Hermes Browser Control" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+H" } }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
