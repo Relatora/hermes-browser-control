@@ -19,6 +19,8 @@
     "check": "node scripts/check.mjs",
     "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "screenshots": "node --experimental-strip-types --no-warnings scripts/screenshots.ts",
+    "package": "npm run -s build && node scripts/package.mjs",
+    "try-model": "node --experimental-strip-types --no-warnings scripts/try-model.ts",
     "icons": "node scripts/icons.mjs"
   },
   "dependencies": {

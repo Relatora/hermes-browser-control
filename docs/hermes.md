@@ -48,13 +48,13 @@ window of its own. While Hermes is at work the side panel shows a strip with a *
 
 ## When it does not work
 
-| What you see | What to do |
-| --- | --- |
-| "Waiting for Hermes" | Hermes is not running, or its session started before you added the bridge. |
-| "Hermes has a different pairing code" | Show the code again and paste it. Codes differ per computer and user. |
-| "connected to another Chrome window or profile" | One Chrome profile at a time. Switch it off and on in the one you want. |
-| Hermes says Chrome is not connected | Check the switch in Settings, and that Chrome is open. |
-| Calls fail after two minutes | Add `timeout: 400` as above. |
+| What you see                                    | What to do                                                                 |
+| ----------------------------------------------- | -------------------------------------------------------------------------- |
+| "Waiting for Hermes"                            | Hermes is not running, or its session started before you added the bridge. |
+| "Hermes has a different pairing code"           | Show the code again and paste it. Codes differ per computer and user.      |
+| "connected to another Chrome window or profile" | One Chrome profile at a time. Switch it off and on in the one you want.    |
+| Hermes says Chrome is not connected             | Check the switch in Settings, and that Chrome is open.                     |
+| Calls fail after two minutes                    | Add `timeout: 400` as above.                                               |
 
 The bridge listens on port 8767, on your own computer only.
 

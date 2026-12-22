@@ -22,7 +22,7 @@ try {
     const { settings } = (await chrome.storage.local.get('settings')) as {
       settings: { providers: { custom: { model: string } } };
     };
-    settings.providers.custom.model = 'qwen3:8b';
+    settings.providers.custom.model = 'demo-model';
     await chrome.storage.local.set({ settings });
   });
   const { page, panel } = await app.open(`http://fernandfinch.localhost:${port}/`);
